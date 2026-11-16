@@ -1,7 +1,8 @@
 // connection to Supabase
 // Change the strings after Supabase project is made and api key is accessed
 const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_ANON_KEY = "placeholder-key-until-friend-gives-it-to-me";
+const SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mamhtbGdvanN4YXZoY2N3ZGtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxODM0NjAsImV4cCI6MjEwOTc1OTQ2MH0.Erc0wgt_bT8ozVOTmQm2wFJDUcRAKghFOtLguPW4waM";
 
 // Initialize Supabase (Site connecting with backend) get key
 const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
