@@ -1,10 +1,10 @@
-// connection to Supabase
-// Change the strings after Supabase project is made and api key is accessed
-const SUPABASE_URL = "https://supabase.co"; 
-const SUPABASE_ANON_KEY = "placeholder-key-until-friend-gives-it-to-me";
+const SUPABASE_URL = "https://<your-project-ref>.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_...";
 
-// Initialize Supabase (Site connecting with backend) get key
-const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
 
 // Wait until the HTML page is completely loaded in the browser
 document.addEventListener("DOMContentLoaded", () => {
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const passwordInput = document.getElementById("password");
     const registerBtn = document.getElementById("register-btn");
     const loginBtn = document.getElementById("login-btn");
-    const UserName = document.getElementById("username");
+    const usernameInput = document.getElementById("username");
 
 
     // ==========================================
@@ -30,10 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const password = passwordInput.value;
 
             // Send the sign-up request to Supabase API
-            const { data, error } = await supabase.auth.signUp({
+            const { data, error } = await supabaseClient.auth.signUp({
                 email: email,
                 password: password,
-                username: UserName
+                options: {
+                    data: {
+                        username: usernameInput.value
+                    }
+                }
             });
 
             if (error) {
@@ -61,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const password = passwordInput.value;
 
             // Send the login request to Supabase API
-            const { data, error } = await supabase.auth.signInWithPassword({
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
                 email: email,
                 password: password,
             });
@@ -72,9 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 alert("Login Success! Welcome back.");
                 console.log("Logged-In User Data:", data);
-                
-                // 🚨 OPTIONAL REPLACE_THIS: Change "dashboard.html" to the name of your actual 3D model viewer page
-                // window.location.href = "dashboard.html";
+                window.location.href = "index.html";
             }
         });
     }
