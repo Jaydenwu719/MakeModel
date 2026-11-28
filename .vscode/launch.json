@@ -7,8 +7,8 @@
         {
             "type": "msedge",
             "request": "launch",
-            "name": "Open Models.html",
-            "file": "c:\\Users\\jpser\\OneDrive\\Documents\\Desktop\\Desktop Hobbies\\MakeModel\\Models.html"
+            "name": "Open Products.html",
+            "file": "c:\\Users\\jpser\\OneDrive\\Documents\\Desktop\\Desktop Hobbies\\MakeModel\\products.html"
         }
     ]
 }
